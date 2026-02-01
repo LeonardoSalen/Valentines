@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Archivo:wght@100..900&family=Pacifico&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Valentines Day</title>
+
+  <style>
+    body {
+      font-family: "Archivo", serif !important;
+    }
+
+    .gradient-background {
+      background: linear-gradient(
+        180deg,
+        rgba(255, 208, 229, 1) 0%,
+        rgba(255, 232, 242, 1) 36%,
+        rgba(255, 255, 255, 1) 100%
+      );
+    }
+
+    .bounce2 {
+      animation: bounce2 2s ease infinite;
+    }
+
+    @keyframes bounce2 {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+      }
+      40% {
+        transform: translateY(-20px);
+      }
+      60% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .letter {
+      font-size: 1.25rem;
+      line-height: 1.75rem;
+      color: #bd1e59;
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto;
+      padding-top: 1rem;
+      padding-bottom: 3rem;
+    }
+
+    /* 🔥 KEY FIX: allow \n to work */
+    #message {
+      white-space: pre-line;
+    }
+
+    .typewriter {
+      border-right: none;
+    }
+
+    /* 📱 Mobile polish */
+    @media (max-width: 640px) {
+      .letter {
+        font-size: 1.1rem;
+        line-height: 1.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body class="gradient-background">
+  <!-- 🔥 FIXED CONTAINER (no vertical clipping) -->
+  <div class="flex justify-center min-h-screen overflow-y-auto">
+    <div class="flex flex-col items-center p-4" id="mainContent">
+
+      <img
+        id="imageDisplay"
+        src="./images/image1.gif"
+        alt="Cute kitten"
+        class="rounded-md h-[300px]"
+        style="object-fit: cover"
+      />
+
+      <h2
+        class="text-4xl font-bold italic text-[#bd1e59] my-4 text-center"
+      >
+        Will you be my Valentine?
+      </h2>
+
+      <div class="flex gap-4 pt-5 items-center" id="responseButtons">
+        <button
+          id="yesButton"
+          class="bounce2 rounded-xl text-[20px] font-medium px-4 py-2 bg-green-500 text-white hover:bg-green-400 transition"
+        >
+          Yes
+        </button>
+
+        <button
+          id="noButton"
+          class="rounded-xl text-[20px] font-medium px-4 py-2 bg-red-500 text-white hover:bg-red-700 transition"
+        >
+          No
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <script type="module">
+  import confetti from "https://cdn.skypack.dev/canvas-confetti";
+
+  const yesButton = document.getElementById("yesButton");
+  const noButton = document.getElementById("noButton");
+  const imageDisplay = document.getElementById("imageDisplay");
+  const mainContent = document.getElementById("mainContent");
+
+  let noClickCount = 0;
+  let buttonHeight = 48;
+  let buttonWidth = 80;
+  let fontSize = 20;
+
+  const imagePaths = [
+    "./images/image1.gif",
+    "./images/image2.gif",
+    "./images/image3.gif",
+    "./images/image4.gif",
+    "./images/image5.gif",
+    "./images/image6.gif",
+    "./images/image7.gif",
+  ];
+
+  noButton.addEventListener("click", () => {
+    if (noClickCount < 6) {
+      noClickCount++;
+      imageDisplay.src = imagePaths[noClickCount];
+
+      buttonHeight += 17;
+      buttonWidth += 25;
+      fontSize += 20;
+
+      yesButton.style.height = `${buttonHeight}px`;
+      yesButton.style.width = `${buttonWidth}px`;
+      yesButton.style.fontSize = `${fontSize}px`;
+
+      const texts = [
+        "No",
+        "Are you sure?",
+        "Pookie please",
+        "Don't do this to me :(",
+        "You're breaking my heart",
+        "I'm gonna cry...",
+      ];
+      noButton.textContent = texts[noClickCount];
+    }
+  });
+
+  /* 🔥 TYPEWRITER + SMART AUTO-SCROLL (scroll only during typing) */
+  function typeWriter(text, element, speed = 40) {
+    let i = 0;
+    element.textContent = "";
+    element.classList.add("typewriter");
+
+    const letterContainer = element.closest(".letter");
+
+    function type() {
+      if (i < text.length) {
+        element.textContent += text.charAt(i);
+        i++;
+
+        // scroll only while typing
+        letterContainer.scrollIntoView({
+          behavior: "smooth",
+          block: "end",
+        });
+
+        setTimeout(type, speed);
+      } else {
+        element.classList.remove("typewriter");
+        // typing finished, user can scroll freely
+        // optionally, make sure container is fully visible
+        letterContainer.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    type();
+  }
+
+  yesButton.addEventListener("click", () => {
+    mainContent.innerHTML = `
+      <div class="letter">
+        <p>Dear Wea Resurreccion,</p>
+        <br />
+        <p id="message"></p>
+        <br />
+        <p>Yours sincerely,</p>
+        <p>Leo</p>
+      </div>
+    `;
+
+    confetti();
+
+    const messageText = 
+`As Valentine’s Day approaches, I wanted to ask you something simple yet sincere.
+
+Even if I'm just a suitor, I was hoping you would let me be your Valentine not just this coming Valentine’s Day, but for the ones to come as well. (hehe gusto ko akin ka lang)
+
+I know we’re still getting to know each other more, taking our time, and that’s something I truly respect.
+But you know me, right? I love you with all my heart, and I got surprised since I find myself taking things on a slow pace, 
+so you'll never get overwhelmed by the love that I can offer.
+
+This isn’t a promise to rush things or cross lines; I can wait for that.
+It’s simply an intention to choose you, to be consistent, and to keep showing up with sincerity and patience.
+
+So, if it’s okay with you, I’d love to call you my Valentine from now on.
+No pressure, just honesty, effort, and a heart that’s choosing you gently.`;
+
+    const messageElement = document.getElementById("message");
+    typeWriter(messageText, messageElement, 40);
+  });
+</script>
+
+</body>
+</html>
